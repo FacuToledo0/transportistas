@@ -1,0 +1,37 @@
+{% extends 'viajes/base.html' %}
+{% load viajes_extras %}
+
+{% block title %}Cuadro de Viajes{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Cuadro de Viajes</h2>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            {% for empleado in empleados %}
+                <th>{{ empleado.nombre }} {{ empleado.apellido }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            {% for empleado in empleados %}
+                <td>
+                    {% for viaje in data|get_item:empleado %}
+                        <div class="mb-2">
+                            <strong>{{ viaje.puerto_origen.nombre }}</strong> → 
+                            <strong>{{ viaje.puerto_destino.nombre }}</strong><br>
+                            <small>
+                                ({{ viaje.fecha_inicio|date:"d/m/Y" }} - {{ viaje.fecha_fin|date:"d/m/Y" }})
+                            </small>
+                        </div>
+                    {% empty %}
+                        <em>Sin viajes</em>
+                    {% endfor %}
+                </td>
+            {% endfor %}
+        </tr>
+    </tbody>
+</table>
+{% endblock %}

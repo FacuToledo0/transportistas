@@ -1,0 +1,30 @@
+{% extends 'viajes/base.html' %}
+
+{% block content %}
+<h2>Lista de Viajes</h2>
+
+<a href="{% url 'nuevo_viaje' %}" class="btn btn-primary mb-3">+ Nuevo Viaje</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Empleado</th>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for viaje in viajes %}
+        <tr>
+            <td>{{ viaje.empleado }}</td>
+            <td>{{ viaje.puerto_origen }}</td>
+            <td>{{ viaje.puerto_destino }}</td>
+            <td>{{ viaje.fecha_inicio }}</td>
+            <td>{{ viaje.fecha_fin }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

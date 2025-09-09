@@ -1,0 +1,13 @@
+{% extends 'viajes/base.html' %}
+{% block content %}
+<h2>Estadísticas</h2>
+<p>Viajes este mes: {{ viajes_mes }}</p>
+<p>Viajes este año: {{ viajes_anio }}</p>
+
+<h3>Viajes por empleado</h3>
+<ul>
+    {% for v in viajes_por_empleado %}
+    <li>{{ v.empleado__nombre }} {{ v.empleado__apellido }}: {{ v.total }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
